@@ -1,0 +1,11 @@
+# Docker ve PostgreSQL olmadan çalıştırmak için: bellek içi H2.
+# mvn spring-boot:run -Dspring-boot.run.profiles=demo
+# Uygulama kapanınca bütün veriler silinir.
+spring:
+  datasource:
+    url: jdbc:h2:mem:teyit;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop

@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: teyit
+      POSTGRES_USER: teyit
+      POSTGRES_PASSWORD: teyit
+    ports:
+      - "5432:5432"
+    volumes:
+      - teyit-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teyit"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/teyit
+      DB_USER: teyit
+      DB_PASSWORD: teyit
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./web
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  teyit-db:

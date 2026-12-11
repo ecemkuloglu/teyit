@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: teyit
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/teyit}
+    username: ${DB_USER:teyit}
+    password: ${DB_PASSWORD:teyit}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+teyit:
+  llm:
+    provider: fake
+  rules:
+    # Sunulabilecek taksit sayıları
+    installment-counts: [2, 3, 6]
+    # Bir taksit bundan küçük olacaksa o plan sunulmaz (TL)
+    min-installment-amount: 250.00
+    # İlk taksit bugünden kaç gün sonra; sonrakiler aylık
+    first-payment-in-days: 7
